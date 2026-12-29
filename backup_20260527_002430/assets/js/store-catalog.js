@@ -1,7 +1,7 @@
 (function () {
   const CATS = window.MADAWIN_CATEGORIES || {};
   const PRODUCTS = window.MADAWIN_PRODUCTS || [];
-  const WHATSAPP_BASE = "https://wa.me/5581996787177?text=";
+  const WHATSAPP_BASE = "https://wa.me/5581989044164?text=";
 
   function waLink(text) {
     return WHATSAPP_BASE + encodeURIComponent(text);

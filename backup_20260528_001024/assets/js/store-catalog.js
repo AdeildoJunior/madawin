@@ -2,7 +2,7 @@
 (function () {
   const CATS = window.MADAWIN_CATEGORIES || {};
   const PRODUCTS = window.MADAWIN_PRODUCTS || [];
-  const WHATSAPP = "https://wa.me/5581996787177?text=";
+  const WHATSAPP = "https://wa.me/5581989044164?text=";
 
   function brl(v) {
     return Number(v).toLocaleString("pt-BR", {style:"currency", currency:"BRL"});

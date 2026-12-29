@@ -30,7 +30,7 @@
     });
   }
   // =========================================================================
-  const WA_BASE  = "https://wa.me/5581996787177?text=";
+  const WA_BASE  = "https://wa.me/5581989044164?text=";
   // Compra direcionada para a loja no iFood; WhatsApp fica para tirar dúvidas.
   const IFOOD_URL = "https://www.ifood.com.br/delivery/recife-pe/mada-wine--beer-madalena/0f98f004-eb88-416a-9e51-d066996ce5a2";
 

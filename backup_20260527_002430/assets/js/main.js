@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* === BUSCA, SUBMENUS E CATÁLOGO MADA WINE & BEER === */
 document.addEventListener("DOMContentLoaded", () => {
-  const WHATSAPP_NUMBER = "5581996787177";
+  const WHATSAPP_NUMBER = "5581989044164";
 
   const products = [
     {cat:"Whisky", emoji:"🥃", name:"Whisky Johnnie Walker 1L", detail:"Whisky • 1 litro", tags:["whisky","johnnie walker","1l"]},

@@ -174,7 +174,7 @@ cat > assets/js/store-catalog.js << 'JSCAT'
 (function () {
   const CATS     = window.MADAWIN_CATEGORIES || {};
   const PRODUCTS = window.MADAWIN_PRODUCTS   || [];
-  const WA_BASE  = "https://wa.me/5581996787177?text=";
+  const WA_BASE  = "https://wa.me/5581989044164?text=";
 
   function brl(v) {
     return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -408,7 +408,7 @@ TPL = """\
           <span class="instagram-icon" aria-hidden="true"></span>
           Instagram
         </a>
-        <a class="gold-link" href="https://wa.me/5581996787177?text=Ol%C3%A1%2C+gostaria+de+consultar+{title_enc}+na+Mada+Wine+%26+Beer." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="gold-link" href="https://wa.me/5581989044164?text=Ol%C3%A1%2C+gostaria+de+consultar+{title_enc}+na+Mada+Wine+%26+Beer." target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
     <nav class="category-nav" aria-label="Categorias">
@@ -444,7 +444,7 @@ TPL = """\
   </div>
 
   <a class="whatsapp-float"
-     href="https://wa.me/5581996787177?text=Ol%C3%A1%2C+gostaria+de+consultar+{title_enc}+na+Mada+Wine+%26+Beer."
+     href="https://wa.me/5581989044164?text=Ol%C3%A1%2C+gostaria+de+consultar+{title_enc}+na+Mada+Wine+%26+Beer."
      target="_blank" rel="noopener" aria-label="WhatsApp Mada Wine &amp; Beer">
     <span class="whatsapp-bar-icon" aria-hidden="true">&#127867;</span>
     <span><strong>Dúvidas sobre {title_lower}?</strong> Fale no WhatsApp.</span>
