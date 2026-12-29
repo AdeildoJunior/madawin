@@ -684,19 +684,19 @@ input:focus-visible,
   border-radius: 10px;
 }
 
-.mw-btn--ifood {
+.mw-btn--main {
   background: var(--mw-green-800);
   color: #fff;
   border: 1px solid transparent;
 }
 
-.mw-btn--ifood:hover {
+.mw-btn--main:hover {
   background: var(--mw-green-700);
   box-shadow: 0 8px 22px rgba(11, 68, 41, .26);
 }
 
 /* O WhatsApp vira ação secundária discreta, sem competir com a compra */
-.mw-btn--wa {
+.mw-btn--sec {
   background: transparent;
   color: var(--mw-muted);
   border: 1px solid var(--mw-line-strong);
@@ -705,7 +705,7 @@ input:focus-visible,
   font-size: 12.5px !important;
 }
 
-.mw-btn--wa:hover {
+.mw-btn--sec:hover {
   background: #f6f3ec;
   color: var(--mw-green-800);
   border-color: rgba(200, 165, 88, .5);

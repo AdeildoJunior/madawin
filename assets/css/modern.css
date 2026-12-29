@@ -380,7 +380,7 @@ h1, h2, h3,
 }
 
 /* =====================================================================
-   AÇÕES DO CARD — Comprar no iFood + Dúvida no WhatsApp (empilhados)
+   AÇÕES DO CARD — Pedir no WhatsApp + Ver no iFood (empilhados)
    ===================================================================== */
 .mw-card-actions {
   flex-direction: column;
@@ -389,18 +389,18 @@ h1, h2, h3,
 .mw-card-actions .mw-btn {
   width: 100%;
 }
-.mw-btn--ifood {
+.mw-btn--main {
   background: #ea1d2c;
   color: #fff;
   border: none;
 }
-.mw-btn--ifood:hover { filter: brightness(.95); }
-.mw-btn--wa {
+.mw-btn--main:hover { filter: brightness(.95); }
+.mw-btn--sec {
   background: #fff;
   color: #0c7a3e;
   border: 1px solid rgba(12, 122, 62, .4);
 }
-.mw-btn--wa:hover { background: #f1faf4; }
+.mw-btn--sec:hover { background: #f1faf4; }
 
 /* =====================================================================
    FOTO REAL no card de categoria (substitui o emoji)

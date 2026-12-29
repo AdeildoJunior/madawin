@@ -31,7 +31,7 @@
   }
   // =========================================================================
   const WA_BASE  = "https://wa.me/5581989044164?text=";
-  // Compra direcionada para a loja no iFood; WhatsApp fica para tirar dúvidas.
+  // Pedido direcionado para o WhatsApp da loja; iFood fica como segunda opção.
   const IFOOD_URL = "https://www.ifood.com.br/delivery/recife-pe/mada-wine--beer-madalena/0f98f004-eb88-416a-9e51-d066996ce5a2";
 
   // Foto representativa de cada categoria (usa uma foto real já existente).
@@ -90,6 +90,12 @@
     return ok.concat(out);
   }
 
+  // Mensagem de pedido já com o produto e o preço do site.
+  function waPedido(p) {
+    return WA_BASE + encodeURIComponent("Olá! Quero pedir pelo site: " + p.name
+      + " (" + brl(p.pix_price) + " no PIX). Está disponível?");
+  }
+
   function productCard(p) {
     const icon = (CATS[p.category] && CATS[p.category].icon) ? CATS[p.category].icon : "🍷";
     const out  = isOut(p);
@@ -119,8 +125,9 @@
       + '<div class="mw-card-actions">'
       + (out
           ? '<span class="mw-btn mw-btn--out" aria-disabled="true">Indisponível no momento</span>'
-          : '<a class="mw-btn mw-btn--ifood" href="' + IFOOD_URL + '" target="_blank" rel="noopener">🛒 Comprar no iFood</a>')
-      + '<a class="mw-btn mw-btn--wa" href="' + waMsg(p.name) + '" target="_blank" rel="noopener">💬 Dúvida no WhatsApp</a>'
+            + '<a class="mw-btn mw-btn--sec" href="' + waMsg(p.name) + '" target="_blank" rel="noopener">💬 Dúvida no WhatsApp</a>'
+          : '<a class="mw-btn mw-btn--main" href="' + waPedido(p) + '" target="_blank" rel="noopener">💬 Pedir no WhatsApp</a>'
+            + '<a class="mw-btn mw-btn--sec" href="' + IFOOD_URL + '" target="_blank" rel="noopener">Ver no iFood</a>')
       + '</div></div></article>';
   }
 
