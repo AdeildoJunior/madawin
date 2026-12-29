@@ -311,7 +311,7 @@
         + ' disponíveis no momento. Veja nossas outras categorias ou fale com a gente.</p>'
         + '<div class="mw-empty-cat__actions">'
         +   '<a class="mw-btn mw-btn--solid" href="/">Ver todas as categorias</a>'
-        +   '<a class="mw-btn mw-btn--wa" href="' + WA_BASE
+        +   '<a class="mw-btn mw-btn--sec" href="' + WA_BASE
         +     encodeURIComponent("Olá! Gostaria de consultar as bebidas disponíveis na Mada Wine & Beer.")
         +     '" target="_blank" rel="noopener">\uD83D\uDCAC Falar no WhatsApp</a>'
         + '</div>';
