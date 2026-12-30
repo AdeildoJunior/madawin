@@ -72,7 +72,7 @@ const catalog=$('#catalog'),detail=$('#detail'),menu=$('#menuPanel'),query=$('#q
 const options={all:'Todos',...Object.fromEntries(Object.entries(cats).filter(([k,c])=>!c.hidden).map(([k,c])=>[k,c.title])),fav:'Favoritos'};
 const filters=Object.entries(options).map(([k,v])=>'<button data-cat="'+k+'">'+v+'</button>').join('');
 $('#filters').innerHTML=filters;
-menu.innerHTML=closeBtn+'<h2>Menu</h2>'+filters.replace('>Todos<','>Catálogo completo<')+'<a href="#adega">A adega</a><a href="#duvidas">Dúvidas</a>';
+menu.innerHTML=closeBtn+'<h2>Menu</h2>'+filters.replace('>Todos<','>Catálogo completo<')+'<a href="#localizacao">Localização</a><a href="#adega">A adega</a><a href="#duvidas">Dúvidas</a>';
 function normalize(text){return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
 let active='all';
 function draw(){
@@ -86,7 +86,7 @@ function openCatalog(cat,search){
  if(!catalog.open)catalog.showModal();
  catalog.scrollTop=0;
  $('#filters [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'});
- if(search)query.focus();else if(!$('#filters').contains(document.activeElement))$('#catalog [data-close]').focus({preventScroll:true});
+ if(search)query.focus({preventScroll:true});else if(!$('#filters').contains(document.activeElement))$('#catalog [data-close]').focus({preventScroll:true});
 }
 query.oninput=()=>{draw();catalog.scrollTop=0};
 function info(p){
@@ -134,4 +134,5 @@ if(!ageConfirmed){age.showModal();schedule()}
 age.addEventListener('cancel',e=>e.preventDefault());
 $('#confirmAge').onclick=()=>{try{localStorage.setItem('mada-age-ok','yes')}catch{}age.close()};
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.closest('.picture')){e.target.hidden=true;e.target.parentElement.classList.add('no-picture')}},true);
+
 

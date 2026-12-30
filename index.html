@@ -55,8 +55,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png?v=10">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=10">
 <link rel="preload" href="/assets/mada-home/img/hero0.webp" as="image">
-<link rel="stylesheet" href="/assets/mada-home/style.css?v=20261230b">
-<script defer src="/assets/js/store-data.js"></script><script defer src="/assets/mada-home/app.js?v=20261230b"></script>
+<link rel="stylesheet" href="/assets/mada-home/style.css?v=20261230c">
+<script defer src="/assets/js/store-data.js"></script><script defer src="/assets/mada-home/app.js?v=20261230c"></script><script defer src="/assets/mada-home/map.js?v=20261230c"></script>
 </head>
 <body id="inicio">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -70,6 +70,7 @@
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M21 15v6h-6M9 21H3v-6M3 3l7 7M21 3l-7 7M21 21l-7-7M3 21l7-7"/></symbol>
 <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="glass" viewBox="0 0 24 24"><path d="M7 2h10l1.2 6a6.3 6.3 0 1 1-12.4 0ZM12 15.5V22m-4.5 0h9M6 8c4-3 8 3 12 0"/></symbol>
 <symbol id="beer" viewBox="0 0 24 24"><path d="M4 8h13v12q0 2-2 2H6q-2 0-2-2ZM17 10h2q3 0 3 3v2q0 3-3 3h-2M4 8a3 3 0 0 1 2-5q3-3 6 0 6-2 5 5M8 12v6m5-6v6"/></symbol>
@@ -78,7 +79,7 @@
 <header><div class="wrap header">
 <button class="icon mobile" id="menuButton" aria-label="Abrir menu"><svg><use href="#menu"/></svg></button>
 <a class="brand" href="#inicio" aria-label="Mada Wine & Beer"><img src="/assets/img/favicon.svg?v=10" alt=""><span>Mada<small>Wine &amp; Beer</small></span></a>
-<nav aria-label="Principal"><a href="#inicio" class="home">Início</a><a href="/vinhos/" data-cat="vinhos">Vinhos</a><a href="/cervejas/" data-cat="cervejas">Cervejas</a><a href="/espumantes/" data-cat="espumantes">Espumantes</a><a href="/whisky/" data-cat="whisky">Whisky</a><div class="more"><button id="more" aria-expanded="false">Mais <svg><use href="#down"/></svg></button><div id="extras" hidden><a href="/gin/" data-cat="gin">Gin</a><a href="/vodka/" data-cat="vodka">Vodka</a><a href="/destilados/" data-cat="destilados">Destilados</a><a href="#adega">A adega</a><a href="#duvidas">Dúvidas</a></div></div></nav>
+<nav aria-label="Principal"><a href="#inicio" class="home">Início</a><a href="/vinhos/" data-cat="vinhos">Vinhos</a><a href="/cervejas/" data-cat="cervejas">Cervejas</a><a href="/espumantes/" data-cat="espumantes">Espumantes</a><a href="/whisky/" data-cat="whisky">Whisky</a><div class="more"><button id="more" aria-expanded="false">Mais <svg><use href="#down"/></svg></button><div id="extras" hidden><a href="/gin/" data-cat="gin">Gin</a><a href="/vodka/" data-cat="vodka">Vodka</a><a href="/destilados/" data-cat="destilados">Destilados</a><a href="#localizacao">Localização</a><a href="#adega">A adega</a><a href="#duvidas">Dúvidas</a></div></div></nav>
 <div class="tools"><button class="icon" data-cat="all" data-search aria-label="Buscar bebida"><svg><use href="#search"/></svg></button><button class="icon" id="saved" data-cat="fav" aria-label="Meus favoritos"><svg><use href="#heart"/></svg></button><button class="contact" data-wa aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg><span>WhatsApp</span></button><a class="contact instagram" href="https://www.instagram.com/madawinebeer/" target="_blank" rel="noopener" aria-label="Instagram Mada Wine &amp; Beer"><svg aria-hidden="true"><use href="#ig"/></svg></a></div>
 </div></header>
 <main>
@@ -96,6 +97,21 @@
 <div id="rail" class="product-rail"></div>
 <button class="mobile link" data-cat="all">Ver catálogo completo</button>
 </section>
+<section class="wrap location" id="localizacao" aria-label="Localização da Madá">
+  <div class="location-card">
+    <div class="location-copy">
+      <div class="eyebrow"><i></i>Venha nos visitar</div>
+      <h2>Onde <em>estamos.</em></h2>
+      <address><svg aria-hidden="true"><use href="#pin"/></svg><span>Rua Benfica, 845<br><small>Madalena, Recife – PE</small></span></address>
+      <a class="gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.058221%2C-34.906619" target="_blank" rel="noopener">Como chegar<svg aria-hidden="true"><use href="#next"/></svg></a>
+    </div>
+    <div class="map-preview">
+      <div id="miniMap" class="mada-map" aria-label="Mapa de localização da Madá"></div>
+      <p class="map-status" id="miniMapStatus">Carregando mapa…</p>
+      <button type="button" class="map-hit" data-open-map aria-label="Ampliar mapa da Madá"><span class="map-expand"><svg aria-hidden="true"><use href="#expand"/></svg>Ampliar mapa</span></button>
+    </div>
+  </div>
+</section>
 <section class="wrap showcase second-showcase" id="queridinhas" aria-label="Queridinhas da Mada">
 <div class="heading"><h2>Queridinhas <em>da Mada</em></h2><button class="link" data-cat="all">Ver catálogo completo</button><div class="both"><button class="circle prev" id="prevFavorites" aria-label="Queridinhas anteriores"><svg><use href="#next"/></svg></button><button class="circle" id="nextFavorites" aria-label="Próximas queridinhas"><svg><use href="#next"/></svg></button></div></div>
 <div class="product-rail" id="favoritesRail"></div>
@@ -108,9 +124,15 @@
 <details><summary>Podem me ajudar a escolher?</summary><p>Claro! Conte o que gosta de beber, o que pretende servir e quanto quer gastar. A gente ajuda a escolher o rótulo.</p></details><p><a class="link" href="/duvidas/">Ver todas as dúvidas</a></p></div></section>
 </main>
 <footer id="contato"><div class="wrap"><div class="footer"><img src="/assets/img/madawin-logo-420.webp" alt="Mada Wine & Beer"><div><strong>Mada Wine &amp; Beer</strong><br><a href="tel:+5581989044164">(81) 98904-4164</a><br><a href="mailto:madabeer01@gmail.com">madabeer01@gmail.com</a></div><div><a href="https://www.instagram.com/madawinebeer/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.ifood.com.br/delivery/recife-pe/mada-wine--beer-madalena/0f98f004-eb88-416a-9e51-d066996ce5a2" target="_blank" rel="noopener">iFood</a><br><a href="https://madawin.com.br/politica-de-privacidade/">Privacidade</a><br><a href="/termos-de-uso/">Termos de uso</a><br><a href="/sobre/">Sobre</a><br><a href="/contato/">Contato</a><br><a href="/aviso-de-maioridade/">Aviso de maioridade</a></div></div><small>18+ &nbsp; Venda e consumo de bebidas alcoólicas proibidos para menores de 18 anos. Beba com responsabilidade.</small></div></footer>
+<dialog id="mapDialog" aria-labelledby="mapTitle">
+  <div class="map-dialog-head"><div><h2 id="mapTitle">Mada Wine &amp; Beer</h2><p>Rua Benfica, 845 · Madalena, Recife</p></div><button type="button" class="circle" data-close aria-label="Fechar mapa"><svg><use href="#close"/></svg></button></div>
+  <div class="map-large-wrap"><div id="largeMap" class="mada-map" aria-label="Mapa interativo ampliado da Madá"></div><p class="map-status" id="largeMapStatus">Carregando mapa…</p></div>
+  <div class="map-dialog-actions"><a class="gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=-8.058221%2C-34.906619" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Traçar rota</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=-8.058221%2C-34.906619" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+</dialog>
 <dialog id="catalog" aria-label="Catálogo"><div class="catalogHead"><div class="heading"><h2 id="title">Catálogo</h2><button class="circle" data-close aria-label="Fechar catálogo"><svg><use href="#close"/></svg></button></div><label class="field"><svg><use href="#search"/></svg><input type="search" id="query" placeholder="Buscar por nome, tipo ou origem" aria-label="Buscar no catálogo"></label><div id="filters"></div></div><div id="grid"></div></dialog>
 <dialog id="detail" aria-label="Detalhes da bebida"></dialog>
 <dialog id="menuPanel" aria-label="Menu"></dialog>
 <dialog id="age" aria-labelledby="ageHeading"><h2 id="ageHeading">Você tem 18 anos ou mais?</h2><p>A venda de bebidas alcoólicas é proibida para menores de 18 anos. Beba com responsabilidade.</p><button class="gold" id="confirmAge">Tenho 18 anos ou mais</button><p><a class="link" href="/aviso-de-maioridade/">Aviso de maioridade</a></p></dialog>
 <noscript><div class="wrap">Ative o JavaScript para acessar o catálogo. <a href="/vinhos/">Vinhos</a> · <a href="/cervejas/">Cervejas</a> · <a href="/whisky/">Whisky</a></div></noscript>
 </body></html>
+
