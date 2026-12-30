@@ -448,7 +448,19 @@
     if (next) next.addEventListener("click", function () { manual( 1); });
   }
 
+  // Guias: <div data-mw-slugs="a,b,c"> mostra os cards desses produtos à venda.
+  function buildGuideCards() {
+    document.querySelectorAll("[data-mw-slugs]").forEach(function (box) {
+      var items = box.dataset.mwSlugs.split(",").map(function (s) {
+        return PRODUCTS.filter(function (p) { return p.slug === s && !isOut(p); })[0];
+      }).filter(Boolean);
+      if (items.length) box.innerHTML = items.map(productCard).join("");
+      else box.parentNode.remove();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function(){
+    buildGuideCards();
     stripHiddenNavLinks();
     wireHeaderSearch();
     buildHome();

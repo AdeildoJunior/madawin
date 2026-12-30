@@ -988,3 +988,36 @@ input:focus-visible,
 .mw-seo h2 { font-size: 1.35rem; margin: 0 0 10px; }
 .mw-seo p { margin: 0 0 10px; max-width: 75ch; }
 .mw-seo a { color: var(--mw-green-800); text-decoration: underline; }
+
+/* Guias, dúvidas e páginas da adega */
+.mw-guide { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; line-height: 1.7; }
+.mw-guide > section { margin-top: 44px; }
+.mw-guide > section > p, .mw-guide > section > ul { max-width: 72ch; }
+.mw-guide h1, .mw-guide h2, .mw-faq h2 { font-family: var(--mw-font-display); font-weight: 600; color: var(--mw-green-950); line-height: 1.15; letter-spacing: -.012em; }
+.mw-guide h1 { font-size: clamp(32px, 4.6vw, 54px); margin: 6px 0 16px; max-width: 18ch; text-wrap: balance; }
+.mw-guide h2 { font-size: clamp(23px, 2.4vw, 31px); margin: 0 0 12px; }
+.mw-guide h1 em, .mw-faq h2 em { color: var(--mw-green-700); font-style: italic; font-weight: 500; }
+.mw-guide__lead { font-size: 18.5px; color: var(--mw-muted); max-width: 60ch; margin: 0 0 20px; }
+.mw-guide a:not(.mw-btn), .mw-faq a { color: var(--mw-green-800); text-decoration: underline; }
+.mw-guide li { margin-bottom: 8px; }
+.mw-guide table { border-collapse: collapse; width: 100%; max-width: 560px; margin: 16px 0; }
+.mw-guide th, .mw-guide td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--mw-line-strong); }
+.mw-guide .mw-price-grid { margin-top: 18px; }
+.mw-crumb { font-size: 13px; color: var(--mw-muted); margin: 0 0 24px; }
+.mw-guide__cta { background: #fff; border: 1px solid var(--mw-line); border-radius: var(--mw-radius); padding: 28px; }
+.mw-guide__cta .mw-btn { margin: 4px 6px 4px 0; }
+.mw-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; border-top: 1px solid var(--mw-line-strong); padding-top: 40px; }
+.mw-faq h2 { font-size: clamp(27px, 3vw, 40px); margin: 8px 0 12px; }
+.mw-faq__intro p:last-child { color: var(--mw-muted); }
+.mw-faq details { border-bottom: 1px solid var(--mw-line-strong); }
+.mw-faq summary { cursor: pointer; padding: 18px 0; font-size: 17px; color: var(--mw-green-950); }
+.mw-faq details p { margin: 0 0 20px; max-width: 65ch; line-height: 1.65; }
+.mw-guide-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+.mw-guide-cards a { background: #fff; border: 1px solid var(--mw-line); border-radius: var(--mw-radius); padding: 20px; text-decoration: none; color: var(--mw-ink); }
+.mw-guide-cards a:hover { border-color: var(--mw-gold); }
+.mw-guide-cards strong { display: block; font-family: var(--mw-font-display); font-size: 19px; color: var(--mw-green-950); margin-bottom: 6px; }
+.mw-guide-cards span { color: var(--mw-muted); font-size: 14.5px; line-height: 1.5; }
+.mw-guide-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; padding: 22px 24px; border-top: 1px solid var(--mw-line); font-size: 14px; }
+.mw-guide-links a { color: var(--mw-green-800); }
+@media (max-width: 760px) { .mw-faq { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 761px) { .mw-guide-page .header-grid { display: flex; justify-content: space-between; } }
