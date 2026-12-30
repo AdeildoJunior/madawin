@@ -9,7 +9,7 @@
   if (!mini || !large || !modal) return;
   let leafletPromise, miniMap, largeMap, previousFocus;
   const osmLink = 'https://www.openstreetmap.org/?mlat=-8.058221&mlon=-34.906619#map=18/-8.058221/-34.906619';
-  const directions = 'https://www.google.com/maps/dir/?api=1&destination=-8.058221%2C-34.906619';
+  const directions = 'https://www.google.com/maps/dir/?api=1&destination=MADAWINEBEER%2C%20Rua%20Benfica%20845%2C%20Madalena%2C%20Recife%20PE&destination_place_id=ChIJi08zJQAZqwcR8Y0voC7jonI';
 
   function resource(tag, url) {
     return new Promise((resolve, reject) => {
