@@ -96,8 +96,8 @@ h1, h2, h3,
 .slide-gift  { background-image: linear-gradient(0deg, rgba(4,36,26,.2), rgba(4,36,26,.2)), var(--mw-hero-gift); }
 
 :root {
-  --mw-hero-wine: url("/assets/img/hero/wine.jpg");
-  --mw-hero-beer: url("/assets/img/hero/beer.jpg");
+  --mw-hero-wine: url("/assets/img/hero/wine.webp");
+  --mw-hero-beer: url("/assets/img/hero/beer.webp");
   --mw-hero-gift: url("/assets/img/hero/gift.jpg");
 }
 
