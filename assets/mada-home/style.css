@@ -28,3 +28,5 @@ dialog{padding:30px;border:none;border-radius:16px;color:var(--ink);background:v
 @media(max-width:1100px){nav{display:none}.header{justify-content:start;height:76px}.header .mobile{display:inline-flex!important}.tools{margin-left:auto}}
 @media(max-width:740px){.second-showcase{display:none!important}.showcase:has(+.second-showcase){padding-bottom:36px}.tools .instagram{width:34px;margin:0;height:42px;border:0}.tools .contact{justify-content:center}.header{height:68px}}
 @media(max-width:380px){.header{width:94%;gap:3px}.brand{font-size:1.32rem;gap:4px}.brand img{width:33px}.brand small{font-size:.64rem}.header .icon,.tools .icon,.tools .contact,.tools .instagram{width:29px}.tools svg{width:20px}}
+
+.ifood-link{margin:14px 0 0 14px}@media(max-width:740px){.ifood-link{margin:12px auto 0;display:table}}

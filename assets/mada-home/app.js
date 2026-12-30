@@ -90,7 +90,7 @@ function openCatalog(cat,search){
 }
 query.oninput=()=>{draw();catalog.scrollTop=0};
 function info(p){
- detail.innerHTML=closeBtn+'<div class="detail"><div class="card">'+picture(p)+fav(p)+'</div><div>'+meta(p)+'<h2>'+p.name+'</h2>'+price(p)+'<p>'+p.credit_price+'<br>'+(p.installments||'')+'<br>Consulte o estoque com a loja.</p><button class="gold" data-wa="'+p.slug+'">'+icon('wa')+'Pedir no WhatsApp</button></div></div>';
+ detail.innerHTML=closeBtn+'<div class="detail"><div class="card">'+picture(p)+fav(p)+'</div><div>'+meta(p)+'<h2>'+p.name+'</h2>'+price(p)+'<p>'+p.credit_price+'<br>'+(p.installments||'')+'<br>Consulte o estoque com a loja.</p><button class="gold" data-wa="'+p.slug+'">'+icon('wa')+'Pedir no WhatsApp</button><a class="link ifood-link" href="https://www.ifood.com.br/delivery/recife-pe/mada-wine--beer-madalena/0f98f004-eb88-416a-9e51-d066996ce5a2" target="_blank" rel="noopener">Ver no iFood</a></div></div>';
  detail.showModal()
 }
 function syncFav(){
@@ -130,7 +130,7 @@ document.addEventListener('click',e=>{
 all('dialog').forEach(d=>d.addEventListener('close',schedule));
 let ageConfirmed=false;
 try{ageConfirmed=localStorage.getItem('mada-age-ok')==='yes'}catch{}
-if(!ageConfirmed)age.showModal();
+if(!ageConfirmed){age.showModal();schedule()}
 age.addEventListener('cancel',e=>e.preventDefault());
 $('#confirmAge').onclick=()=>{try{localStorage.setItem('mada-age-ok','yes')}catch{}age.close()};
 document.addEventListener('error',e=>{if(e.target instanceof HTMLImageElement&&e.target.closest('.picture')){e.target.hidden=true;e.target.parentElement.classList.add('no-picture')}},true);
