@@ -982,3 +982,9 @@ input:focus-visible,
   .mw-price-card:hover,
   .mw-category-card:hover { transform: none; }
 }
+
+/* Texto da categoria (abaixo dos produtos) */
+.mw-seo { margin: 40px 0 72px; padding-top: 24px; border-top: 1px solid rgba(10, 78, 48, .14); line-height: 1.65; }
+.mw-seo h2 { font-size: 1.35rem; margin: 0 0 10px; }
+.mw-seo p { margin: 0 0 10px; max-width: 75ch; }
+.mw-seo a { color: var(--mw-green-800); text-decoration: underline; }

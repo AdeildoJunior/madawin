@@ -90,6 +90,28 @@
     return ok.concat(out);
   }
 
+  // Dados estruturados dos produtos à venda (gerados do store-data.js, então
+  // preço e disponibilidade acompanham sempre o que está na página).
+  function productSchema(slug, list) {
+    var base = "https://madawin.com.br";
+    var url  = base + "/" + slug + "/";
+    var el = document.createElement("script");
+    el.type = "application/ld+json";
+    el.textContent = JSON.stringify({
+      "@context": "https://schema.org", "@type": "ItemList",
+      itemListElement: list.filter(function (p) { return !isOut(p); }).map(function (p, i) {
+        return { "@type": "ListItem", position: i + 1, item: {
+          "@type": "Product", name: p.name, url: url,
+          image: base + (p.image || "/assets/img/products/" + p.slug + ".jpg"),
+          offers: { "@type": "Offer", price: Number(p.pix_price).toFixed(2), priceCurrency: "BRL",
+            availability: "https://schema.org/InStock", url: url,
+            seller: { "@id": base + "/#loja" } }
+        } };
+      })
+    });
+    document.head.appendChild(el);
+  }
+
   // Mensagem de pedido já com o produto e o preço do site.
   function waPedido(p) {
     return WA_BASE + encodeURIComponent("Olá! Quero pedir pelo site: " + p.name
@@ -356,6 +378,7 @@
     }
 
     container.innerHTML = list.map(productCard).join("");
+    if (!q) productSchema(slug, list);
 
     var sForm  = document.getElementById("mw-cat-search-form");
     var sInput = document.getElementById("mw-cat-search-input");

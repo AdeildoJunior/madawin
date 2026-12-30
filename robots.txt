@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /backup_
+Disallow: /fotos-recebidas/
+Disallow: /scripts/
 
 Sitemap: https://madawin.com.br/sitemap.xml
